@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Недельный планировщик</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">ПЛАНИРОВЩИК ДЕЛ</p><h1>Моя неделя</h1><p>Все важные дела — перед глазами</p></header>
+  <nav class="navigation" aria-label="Выбор недели">
+    <button id="prev" type="button" aria-label="Предыдущая неделя">←</button>
+    <h2 id="week-title" aria-live="polite"></h2>
+    <button id="next" type="button" aria-label="Следующая неделя">→</button>
+    <button id="today" type="button">Сегодня</button>
+  </nav>
+  <p class="hint">Листайте дни влево и вправо →</p>
+  <div class="scroll" tabindex="0" aria-label="Дни недели: горизонтальная прокрутка"><section id="board" aria-label="Дни недели"></section></div>
+</main>
+</body>
+</html>

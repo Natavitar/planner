@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета для недельного планировщика</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4fa;color:#29283a;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:800px;margin:auto;padding:36px 20px 80px}h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:10px 0 16px}h2{font-size:19px;margin:0 0 14px}.intro,.hint{color:#626174}.card{background:white;border:1px solid #e4e2ee;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 4px 20px #28224a08}label.option{display:flex;align-items:flex-start;gap:10px;padding:6px 0;cursor:pointer}input[type=radio]{accent-color:#6955c7;margin-top:6px;flex:none}.recommend{color:#6955c7;font-weight:700;font-size:14px}textarea{display:block;width:100%;margin-top:8px;border:1px solid #cbc9d8;border-radius:9px;padding:10px;font:inherit;resize:vertical;min-height:65px}textarea:focus{outline:2px solid #a99be9;border-color:transparent}.comment{display:block;color:#626174;font-size:14px;margin-top:14px}button{background:#6955c7;color:white;border:0;border-radius:10px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer}button:hover{background:#5541ae}#status{min-height:26px;color:#5541ae;font-weight:600}#result{display:none;min-height:220px}.small{font-size:14px;color:#626174}
+</style>
+</head>
+<body><main class="wrap">
+<p class="recommend">АНКЕТА · НЕДЕЛЬНЫЙ ПЛАНИРОВЩИК</p>
+<h1>Какой планировщик вам нужен?</h1>
+<p class="intro">Выберите по одному варианту в каждом вопросе. Если ни один не подходит или нужны подробности, напишите их в комментарии. Ответы сохраняются в этом браузере автоматически.</p>
+<form id="form"></form>
+<button type="button" id="copy">Я ответил на всё</button>
+<p id="status" role="status" aria-live="polite"></p>
+<textarea id="result" aria-label="Текст ответов для ручного копирования" readonly></textarea>
+<p class="small">Ответы хранятся только в этом браузере и на этом устройстве. При очистке данных браузера они могут исчезнуть.</p>
+</main>
+<script>
+const questions = [
+ ['Как показывать неделю?', ['С понедельника по воскресенье, с возможностью перейти к другой неделе','Только текущую неделю','Свой вариант'], 0],
+ ['Как расположить дни на экране?', ['Семь столбцов рядом; на узком экране — горизонтальная прокрутка','Дни друг под другом на любом экране','Свой вариант'], 0],
+ ['Что должно быть у каждой задачи?', ['Название и необязательный комментарий','Только название','Название, комментарий и время выполнения','Свой вариант'], 0],
+ ['Как использовать отметки «срочно», «нужно», «делегировать», «проверить»?', ['Можно поставить несколько отметок одной задаче','У каждой задачи только одна отметка','Это отдельные списки, между которыми перемещаются задачи','Свой вариант'], 0],
+ ['Как отмечать выполнение задачи?', ['Галочкой; выполненная задача остаётся видимой','Галочкой; выполненная задача скрывается','Отметка выполнения не нужна','Свой вариант'], 0],
+ ['Какие действия нужны с задачами?', ['Добавлять, редактировать, удалять и переносить на другой день','Добавлять, редактировать и удалять','Только добавлять и отмечать выполнение','Свой вариант'], 0],
+ ['Как работать с задачами, которые не выполнены к концу недели?', ['Оставлять на прежнем дне; переносить вручную при необходимости','Автоматически переносить на следующую неделю','Удалять в конце недели','Свой вариант'], 0],
+ ['На каких устройствах вы планируете пользоваться планировщиком?', ['На компьютере и телефоне','В основном на компьютере','В основном на телефоне','Свой вариант'], 0],
+ ['Нужно ли сохранять резервную копию задач в файл?', ['Да, экспорт и восстановление из файла','Нет, достаточно хранения в браузере','Пока не знаю','Свой вариант'], 0]
+];
+const key='planner_anketa_v1';
+const form=document.getElementById('form');
+questions.forEach(([q,options,recommended],i)=>{
+ const section=document.createElement('section'); section.className='card';
+ const title=document.createElement('h2'); title.textContent=`${i+1}. ${q}`; section.append(title);
+ options.forEach((option,j)=>{const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=option;const text=document.createElement('span');text.textContent=option+' ';if(j===recommended){const badge=document.createElement('span');badge.className='recommend';badge.textContent='— советую';text.append(badge)}label.append(input,text);section.append(label)});
+ const label=document.createElement('label');label.className='comment';label.textContent='Комментарий (необязательно)';const area=document.createElement('textarea');area.name='comment'+i;area.placeholder='Можно уточнить ответ или предложить свой вариант';label.append(area);section.append(label);form.append(section);
+});
+function save(){const data=questions.map((_,i)=>({answer:form.querySelector(`input[name="q${i}"]:checked`)?.value||'',comment:form.elements['comment'+i].value}));try{localStorage.setItem(key,JSON.stringify(data))}catch(e){document.getElementById('status').textContent='Не удалось сохранить ответы в браузере. Скопируйте их перед закрытием страницы.'}}
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');saved.forEach((item,i)=>{if(!questions[i]||!item)return;const radio=[...form.querySelectorAll(`input[name="q${i}"]`)].find(el=>el.value===item.answer);if(radio)radio.checked=true;form.elements['comment'+i].value=item.comment||''})}catch(e){}
+form.addEventListener('input',save);form.addEventListener('change',save);
+document.getElementById('copy').addEventListener('click',async()=>{save();const missing=questions.map((_,i)=>i+1).filter(n=>!form.querySelector(`input[name="q${n-1}"]:checked`));const status=document.getElementById('status');if(missing.length){status.textContent='Пожалуйста, выберите ответ в вопросах: '+missing.join(', ')+'.';return}const text='Ответы на анкету для недельного планировщика\n\n'+questions.map(([q],i)=>`${i+1}. ${q}\nОтвет: ${form.querySelector(`input[name="q${i}"]:checked`).value}\nКомментарий: ${form.elements['comment'+i].value.trim()||'нет'}`).join('\n\n');try{await navigator.clipboard.writeText(text);status.textContent='Ответы скопированы. Вставьте их в чат.';document.getElementById('result').style.display='none'}catch(e){const result=document.getElementById('result');result.value=text;result.style.display='block';result.focus();result.select();status.textContent='Не удалось скопировать автоматически. Текст выделен ниже — скопируйте его вручную и вставьте в чат.'}});
+</script></body></html>
