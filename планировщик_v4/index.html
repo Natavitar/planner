@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Недельный планировщик</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">ПЛАНИРОВЩИК ДЕЛ</p><h1>Моя неделя</h1><p>Все важные дела — перед глазами</p></header>
+  <nav class="navigation" aria-label="Выбор недели">
+    <button id="prev" type="button" aria-label="Предыдущая неделя">←</button>
+    <h2 id="week-title" aria-live="polite"></h2>
+    <button id="next" type="button" aria-label="Следующая неделя">→</button>
+    <button id="today" type="button">Сегодня</button>
+  </nav>
+  <p class="hint">Листайте дни влево и вправо →</p>
+  <div class="scroll" tabindex="0" aria-label="Дни недели: горизонтальная прокрутка"><section id="board" aria-label="Дни недели"></section></div>
+  <p class="storage-info">Дела хранятся в этом браузере и могут исчезнуть при очистке его данных.</p>
+  <p id="notice" role="alert" hidden></p>
+</main>
+<dialog id="editor">
+  <form id="task-form">
+    <h2 id="form-title">Новое дело</h2>
+    <label>Название <input id="task-name" maxlength="200" required></label>
+    <label>Дата <input id="task-date" type="date" required></label>
+    <label>Время <select id="task-hour"><option value="">Без времени</option></select></label>
+    <label>Комментарий <textarea id="task-comment" rows="3" maxlength="2000"></textarea></label>
+    <label>Исполнитель <input id="task-person" maxlength="200"></label>
+    <fieldset><legend>Отметки</legend>
+      <label><input type="checkbox" name="tag" value="срочно"> Срочно</label>
+      <label><input type="checkbox" name="tag" value="нужно"> Нужно</label>
+      <label><input type="checkbox" name="tag" value="делегировать"> Делегировать</label>
+      <label><input type="checkbox" name="tag" value="проверить"> Проверить</label>
+    </fieldset>
+    <p id="form-error" role="alert" hidden></p>
+    <div class="form-actions"><button type="button" id="cancel">Отмена</button><button type="submit">Сохранить</button></div>
+  </form>
+</dialog>
+</body>
+</html>
