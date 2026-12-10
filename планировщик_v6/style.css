@@ -1,0 +1,57 @@
+:root { font-family: system-ui, sans-serif; color: #23342a; background: #f5f7f4; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1700px; margin: auto; padding: 36px; }
+h1 { margin: 0; font-size: 34px; } header p { color: #64756a; } .eyebrow { color: #49775a; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.navigation { display: flex; align-items: center; gap: 12px; margin: 32px 0 18px; }
+h2 { font-size: 18px; min-width: 220px; text-align: center; margin: 0; }
+button { font: inherit; color: #264d35; background: white; border: 1px solid #cbd8ce; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+button:hover { background: #e9f2eb; } button:focus-visible, .scroll:focus-visible { outline: 3px solid #438255; outline-offset: 2px; }
+#today { margin-left: auto; }
+.scroll { overflow-x: auto; padding-bottom: 12px; }
+#board { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 10px; min-width: 1110px; }
+.day { min-height: 380px; padding: 16px; border: 1px solid #dfe7df; border-radius: 10px; background: white; }
+.day.current { background: #eef8f0; border: 2px solid #65a574; padding: 15px; }
+.day h3 { font-size: 15px; margin: 0 0 6px; } .date { color: #667b6b; margin: 0; } .badge { display: inline-block; margin-top: 12px; color: #286b3d; font-size: 12px; font-weight: 700; }
+.hint { display: none; color: #64756a; font-size: 13px; }
+@media (max-width: 700px) { main { padding: 22px 16px; } .navigation { gap: 6px; } h2 { flex: 1; min-width: 0; font-size: 14px; } button { padding: 9px; } .hint { display: block; } }
+.day-header { min-height: 85px; }
+.slot { min-height: 48px; border-top: 1px solid #e2eae3; padding: 8px 0; color: #586e5e; font-size: 12px; }
+.day-header { min-height: 125px; }
+.add-day, .add-slot { display: block; font-size: 12px; padding: 4px 7px; margin-top: 6px; }
+.add-slot { width: 100%; text-align: left; border: 0; background: transparent; }
+.task { background: #fff; border: 1px solid #cbd8ce; border-radius: 7px; padding: 8px; margin: 6px 0; overflow-wrap: anywhere; font-size: 12px; }
+.task p { margin: 5px 0; white-space: pre-wrap; }
+.task.done .task-name { text-decoration: line-through; }
+.task-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.task-actions button { font-size: 11px; padding: 4px; }
+.tags { color: #315d3b; }
+dialog { border: 1px solid #cbd8ce; border-radius: 10px; padding: 22px; width: min(460px, calc(100% - 32px)); max-height: 90vh; }
+dialog::backdrop { background: #20342780; }
+dialog h2 { text-align: left; margin-bottom: 16px; }
+form > label { display: block; margin: 10px 0; }
+form input:not([type=checkbox]), form textarea, form select { display: block; width: 100%; padding: 8px; margin-top: 4px; font: inherit; border: 1px solid #a8bbac; border-radius: 5px; }
+fieldset label { display: inline-block; margin: 5px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+#notice, #form-error { color: #a42626; }
+.storage-info { color: #64756a; font-size: 12px; }
+.drag-handle { display: block; cursor: grab; touch-action: none; padding: 4px; margin-bottom: 5px; font-size: 11px; }
+.drag-handle:active { cursor: grabbing; }
+.dragging { opacity: .5; }
+.drop-target { outline: 2px solid #448d58; outline-offset: -2px; background: #e5f5e9; }
+button:disabled { opacity: .45; cursor: default; }
+.tags { font-weight: 700; }
+.task-menu { margin-top: 6px; }
+.task-menu summary { cursor: pointer; color: #315d3b; font-size: 12px; }
+.task-menu .task-actions { margin-top: 7px; }
+#day-picker { display: none; }
+@media (max-width: 700px) {
+  #day-picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 14px; }
+  #day-picker button { font-size: 10px; padding: 8px 1px; overflow-wrap: anywhere; }
+  #day-picker button[aria-pressed="true"] { background: #dcefe0; border-color: #438255; font-weight: 700; }
+  #board { display: block; min-width: 0; }
+  #board .day { display: none; }
+  #board .day.selected { display: block; }
+  .scroll { overflow-x: visible; }
+}
+.backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
